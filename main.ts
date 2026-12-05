@@ -6,8 +6,10 @@
 //   * BUY 0.04 SOL when a mint has >= 4 trades, >= 0.5 SOL of buy volume, and
 //     price >= base * 1.10 (early momentum surge on a new mint).
 //   * Prefer mints never bought before, so the 20-distinct-mint bar is cleared.
-//   * SELL all when: gain >= +30%, loss <= -20%, drawdown from peak >= 25%,
-//     or held >= 1500 slots (~10 min).
+//   * SELL all when: gain >= +25%, loss <= -20%, drawdown from peak >= 25%,
+//     or held >= 1200 slots (~8 min).
+//   * Revision: TP tightened +30% -> +25% and max hold 1500 -> 1200 slots so
+//     winners are banked sooner and stale positions recycle faster.
 //   * Max 5 open positions, no shorts, no leverage, 10 SOL paper capital.
 // Fully deterministic: decisions use only harness-fed event data and the
 // run seed is never needed; no clock, no randomness, no network, no files.
@@ -20,10 +22,10 @@ const MIN_BUY = 10_000_000n; // 0.01 SOL minimum round trip
 const BUY_TRIGGER_BPS = 11000n; // price >= base * 1.10
 const MIN_TRADES = 4;
 const MIN_BUY_VOLUME = 500_000_000n; // 0.5 SOL of buy volume
-const TAKE_PROFIT_BPS = 13000n; // +30%
+const TAKE_PROFIT_BPS = 12500n; // +25%
 const STOP_LOSS_BPS = 8000n; // -20%
 const PEAK_DRAWDOWN_BPS = 7500n; // -25% from peak
-const MAX_HOLD_SLOTS = 1500;
+const MAX_HOLD_SLOTS = 1200;
 
 interface MintInfo {
   baseNum: bigint; // virtual_quote_reserves at create
