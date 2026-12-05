@@ -17,13 +17,13 @@ import type { BotState, Batch, Curve } from './vendor/makefun-bot.ts';
 
 const BUY_SIZE = 40_000_000n; // 0.04 SOL per entry
 const MIN_BUY = 10_000_000n; // 0.01 SOL minimum round trip
-const BUY_TRIGGER_BPS = 10500n; // price >= base * 1.05
-const MIN_TRADES = 3;
-const MIN_BUY_VOLUME = 300_000_000n; // 0.3 SOL of buy volume
-const TAKE_PROFIT_BPS = 11500n; // +15%
-const STOP_LOSS_BPS = 9200n; // -8%
-const PEAK_DRAWDOWN_BPS = 8800n; // -12% from peak
-const MAX_HOLD_SLOTS = 800;
+const BUY_TRIGGER_BPS = 11000n; // price >= base * 1.10
+const MIN_TRADES = 4;
+const MIN_BUY_VOLUME = 500_000_000n; // 0.5 SOL of buy volume
+const TAKE_PROFIT_BPS = 13000n; // +30%
+const STOP_LOSS_BPS = 8000n; // -20%
+const PEAK_DRAWDOWN_BPS = 7500n; // -25% from peak
+const MAX_HOLD_SLOTS = 1500;
 
 interface MintInfo {
   baseNum: bigint; // virtual_quote_reserves at create
